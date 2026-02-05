@@ -1,0 +1,79 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collage_AYzjjG": {
+      "type": "collage",
+      "blocks": {
+        "image_CTxLMC": {
+          "type": "image",
+          "settings": {}
+        },
+        "product_kUbiar": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "second_image": false
+          }
+        },
+        "collection_GWQgJw": {
+          "type": "collection",
+          "settings": {
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_CTxLMC",
+        "product_kUbiar",
+        "collection_GWQgJw"
+      ],
+      "name": "t:sections.collage.presets.name",
+      "settings": {
+        "heading": "Multimedia collage",
+        "heading_size": "h1",
+        "desktop_layout": "left",
+        "mobile_layout": "column",
+        "card_styles": "product-card-wrapper",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "1770214873383afdc6": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_3b1eb37_exmydT": {
+          "type": "ai_gen_block_3b1eb37",
+          "settings": {
+            "image_border_radius": 0,
+            "heading_text": "Your notebook is there",
+            "heading_size": 48,
+            "text_color": "#121212",
+            "text_alignment": "left",
+            "desktop_width_percent": 100,
+            "section_padding": 40,
+            "background_gradient": "linear-gradient(135deg, rgba(255, 0, 0, 1), rgba(255, 127, 0, 1) 16.67%, rgba(255, 255, 0, 1) 33.33%, rgba(0, 255, 0, 1) 50%, rgba(0, 0, 255, 1) 66.67%, rgba(75, 0, 130, 1) 83.33%, rgba(148, 0, 211, 1) 100%)"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_3b1eb37_exmydT"
+      ],
+      "name": "Section-hello",
+      "settings": {}
+    }
+  },
+  "order": [
+    "collage_AYzjjG",
+    "1770214873383afdc6"
+  ]
+}
