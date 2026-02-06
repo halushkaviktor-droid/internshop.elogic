@@ -9,6 +9,34 @@
  */
 {
   "sections": {
+    "baner_hello_UAgxaH": {
+      "type": "baner-hello",
+      "name": "Audio Equipment Banner",
+      "settings": {
+        "banner_image": "shopify://shop_images/putting-on-your-shoes_925x_9f07b0b7-2ee3-4741-b3d2-8eaf39503537.jpg",
+        "overlay_gradient": "linear-gradient(135deg, rgba(88, 48, 160, 0.4), rgba(0, 0, 0, 0.6) 100%)",
+        "badge_text": "AXIENT® DIGITAL PSM",
+        "heading_line_1": "UTVIDBART.",
+        "heading_line_2": "FLEKSIBELT.",
+        "heading_line_3": "USTOPPELIG.",
+        "subtitle": "PROFESSIONAL IN-EAR MONITORING SYSTEM",
+        "accent_color": "#c8ff00",
+        "heading_color_1": "#ffffff",
+        "heading_color_2": "#c8ff00",
+        "heading_color_3": "#c8ff00",
+        "subtitle_color": "#ffffff",
+        "right_logo": "shopify://shop_images/man-adjusts-blue-tuxedo-bowtie_925x_615ffe53-2a91-4984-9b21-716a1c35e306.jpg",
+        "product_image": "shopify://shop_images/apple-business-laptop-model-50.png",
+        "product_description": "Bygget for stjernene, klar for ditt studio",
+        "right_bg_color": "rgba(255, 255, 255, 0.95)",
+        "text_color": "#000000",
+        "bottom_logo": "shopify://shop_images/smiling-woman-poses_925x_7b9d7980-36c4-4430-a598-52d9e2008736.jpg",
+        "event_name": "Fletcher Machine",
+        "event_date": "14. til 15. januar 2025",
+        "bottom_bg_color": "rgba(0, 0, 0, 0.85)",
+        "event_text_color": "#d4af37"
+      }
+    },
     "collage_AYzjjG": {
       "type": "collage",
       "blocks": {
@@ -46,34 +74,10 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
-    },
-    "1770214873383afdc6": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_3b1eb37_exmydT": {
-          "type": "ai_gen_block_3b1eb37",
-          "settings": {
-            "image_border_radius": 0,
-            "heading_text": "Your notebook is there",
-            "heading_size": 48,
-            "text_color": "#121212",
-            "text_alignment": "left",
-            "desktop_width_percent": 100,
-            "section_padding": 40,
-            "background_gradient": "linear-gradient(135deg, rgba(255, 0, 0, 1), rgba(255, 127, 0, 1) 16.67%, rgba(255, 255, 0, 1) 33.33%, rgba(0, 255, 0, 1) 50%, rgba(0, 0, 255, 1) 66.67%, rgba(75, 0, 130, 1) 83.33%, rgba(148, 0, 211, 1) 100%)"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_3b1eb37_exmydT"
-      ],
-      "name": "Section-hello",
-      "settings": {}
     }
   },
   "order": [
-    "collage_AYzjjG",
-    "1770214873383afdc6"
+    "baner_hello_UAgxaH",
+    "collage_AYzjjG"
   ]
 }

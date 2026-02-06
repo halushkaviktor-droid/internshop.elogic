@@ -1,0 +1,406 @@
+<div class="section-{{ section.id }} audio-banner-wrapper">
+    <div class="audio-banner-container">
+
+        {% if section.settings.banner_image %}
+            <img
+                    src="{{ section.settings.banner_image | image_url: width: 1600 }}"
+                    alt="{{ section.settings.banner_image.alt | default: 'Professional Audio Equipment Banner' }}"
+                    class="banner-bg-image"
+                    loading="lazy"
+            >
+        {% endif %}
+
+        <div class="banner-overlay"></div>
+
+        <div class="banner-content-grid">
+            <!-- Left Section -->
+            <div class="banner-left">
+                <div class="product-badge">
+                    <span class="badge-text">{{ section.settings.badge_text }}</span>
+                </div>
+                <h1 class="main-heading">
+                    <span class="heading-line-1">{{ section.settings.heading_line_1 }}</span>
+                    <span class="heading-line-2">{{ section.settings.heading_line_2 }}</span>
+                    <span class="heading-line-3">{{ section.settings.heading_line_3 }}</span>
+                </h1>
+                <p class="product-subtitle">{{ section.settings.subtitle }}</p>
+            </div>
+
+            <!-- Right Section -->
+            <div class="banner-right">
+                {% if section.settings.right_logo %}
+                    <img
+                            src="{{ section.settings.right_logo | image_url: width: 400 }}"
+                            alt="{{ section.settings.right_logo.alt | default: 'Brand Logo' }}"
+                            class="brand-logo"
+                    >
+                {% endif %}
+
+                {% if section.settings.product_image %}
+                    <img
+                            src="{{ section.settings.product_image | image_url: width: 600 }}"
+                            alt="{{ section.settings.product_image.alt | default: 'Product' }}"
+                            class="product-image"
+                    >
+                {% endif %}
+
+                <p class="product-description">{{ section.settings.product_description }}</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% style %}
+    .section-{{ section.id }} {
+    padding: 0;
+    margin: 0 auto;
+    max-width: 100%;
+    }
+
+    .section-{{ section.id }} .audio-banner-container {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+    overflow: hidden;
+    background-color: #000;
+    }
+
+    .section-{{ section.id }} .banner-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    }
+
+    .section-{{ section.id }} .banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: {{ section.settings.overlay_gradient }};
+    z-index: 2;
+    }
+
+    .section-{{ section.id }} .banner-content-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 40px;
+    padding: 60px 80px;
+    max-width: 1600px;
+    margin: 0 auto;
+    }
+
+    /* Left Section */
+    .section-{{ section.id }} .banner-left {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    }
+
+    .section-{{ section.id }} .product-badge {
+    display: inline-block;
+    margin-bottom: 30px;
+    }
+
+    .section-{{ section.id }} .badge-text {
+    color: {{ section.settings.accent_color }};
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    }
+
+    .section-{{ section.id }} .main-heading {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 900;
+    line-height: 1.1;
+    }
+
+    .section-{{ section.id }} .heading-line-1,
+    .section-{{ section.id }} .heading-line-2,
+    .section-{{ section.id }} .heading-line-3 {
+    display: block;
+    font-size: 64px;
+    text-transform: uppercase;
+    }
+
+    .section-{{ section.id }} .heading-line-1 {
+    color: {{ section.settings.heading_color_1 }};
+    letter-spacing: 8px;
+    }
+
+    .section-{{ section.id }} .heading-line-2 {
+    color: {{ section.settings.heading_color_2 }};
+    font-style: italic;
+    }
+
+    .section-{{ section.id }} .heading-line-3 {
+    color: {{ section.settings.heading_color_3 }};
+    letter-spacing: 2px;
+    }
+
+    .section-{{ section.id }} .product-subtitle {
+    color: {{ section.settings.subtitle_color }};
+    font-size: 18px;
+    margin-top: 20px;
+    font-weight: 400;
+    }
+
+    /* Right Section */
+    .section-{{ section.id }} .banner-right {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: {{ section.settings.right_bg_color }};
+    padding: 40px;
+    border-radius: 8px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Optional subtle shadow */
+    }
+
+    .section-{{ section.id }} .brand-logo {
+    max-width: 250px;
+    height: auto;
+    margin-bottom: 30px;
+    }
+
+    .section-{{ section.id }} .product-image {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    }
+
+    .section-{{ section.id }} .product-description {
+    color: {{ section.settings.text_color }};
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    margin: 0;
+    }
+
+
+
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+    .section-{{ section.id }} .banner-content-grid {
+    padding: 40px;
+    gap: 30px;
+    }
+
+    .section-{{ section.id }} .heading-line-1,
+    .section-{{ section.id }} .heading-line-2,
+    .section-{{ section.id }} .heading-line-3 {
+    font-size: 48px;
+    }
+
+    .section-{{ section.id }} .event-name {
+    font-size: 36px;
+    }
+    }
+
+    @media (max-width: 768px) {
+    .section-{{ section.id }} .banner-content-grid {
+    grid-template-columns: 1fr;
+    padding: 30px 20px;
+    }
+
+    .section-{{ section.id }} .banner-left,
+    .section-{{ section.id }} .banner-right {
+    grid-column: 1;
+    }
+
+    .section-{{ section.id }} .banner-right {
+    grid-row: 2;
+    }
+
+    .section-{{ section.id }} .banner-bottom {
+    grid-row: 3;
+    flex-direction: column;
+    padding: 30px;
+    }
+
+    .section-{{ section.id }} .heading-line-1,
+    .section-{{ section.id }} .heading-line-2,
+    .section-{{ section.id }} .heading-line-3 {
+    font-size: 36px;
+    letter-spacing: 3px;
+    }
+
+    .section-{{ section.id }} .event-name {
+    font-size: 28px;
+    }
+
+    .section-{{ section.id }} .event-date {
+    font-size: 20px;
+    }
+    }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Audio Equipment Banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Banner Background Image",
+      "info": "Recommended: 1600x800px"
+    },
+    {
+      "type": "color_background",
+      "id": "overlay_gradient",
+      "label": "Overlay Gradient",
+      "default": "linear-gradient(135deg, rgba(88, 48, 160, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%)"
+    },
+    {
+      "type": "header",
+      "content": "Left Section - Product Info"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "AXIENT® DIGITAL PSM"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading Line 1",
+      "default": "UTVIDBART."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading Line 2",
+      "default": "FLEKSIBELT."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "Heading Line 3",
+      "default": "USTOPPELIG."
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "PROFESSIONAL IN-EAR MONITORING SYSTEM"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Badge)",
+      "default": "#c8ff00"
+    },
+    {
+      "type": "color",
+      "id": "heading_color_1",
+      "label": "Heading Color - Line 1",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color_2",
+      "label": "Heading Color - Line 2",
+      "default": "#c8ff00"
+    },
+    {
+      "type": "color",
+      "id": "heading_color_3",
+      "label": "Heading Color - Line 3",
+      "default": "#c8ff00"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Right Section - Brand & Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_logo",
+      "label": "Brand Logo (apollo | x)"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Image"
+    },
+    {
+      "type": "text",
+      "id": "product_description",
+      "label": "Product Description",
+      "default": "Bygget for stjernene, klar for ditt studio"
+    },
+    {
+      "type": "color_background",
+      "id": "right_bg_color",
+      "label": "Right Section Background",
+      "default": "rgba(255, 255, 255, 0.90)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Section - Event Info"
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_logo",
+      "label": "Event Logo (Adamson)"
+    },
+    {
+      "type": "text",
+      "id": "event_name",
+      "label": "Event Name",
+      "default": "Fletcher Machine"
+    },
+    {
+      "type": "text",
+      "id": "event_date",
+      "label": "Event Date",
+      "default": "14. til 15. januar 2025"
+    },
+    {
+      "type": "color",
+      "id": "event_text_color",
+      "label": "Event Text Color",
+      "default": "#d4af37"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Audio Equipment Banner"
+    }
+  ]
+}
+{% endschema %}

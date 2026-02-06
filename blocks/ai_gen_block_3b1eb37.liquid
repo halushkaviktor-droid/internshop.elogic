@@ -1,183 +1,458 @@
-<div class="section-{{ section.id }} tp-wrapper">
-  <div class="tp-card">
+<div class="section-{{ section.id }} audio-banner-wrapper">
+  <div class="audio-banner-container">
 
-    <div class="tp-widget-row">
-      <span class="tp-score-text">{{ section.settings.review_text }}</span>
+    {% if section.settings.banner_image %}
+      <img
+              src="{{ section.settings.banner_image | image_url: width: 1600 }}"
+              alt="{{ section.settings.banner_image.alt | default: 'Professional Audio Equipment Banner' }}"
+              class="banner-bg-image"
+              loading="lazy"
+      >
+    {% endif %}
 
-      <div class="tp-stars">
-        {% for i in (1..4) %}
-          <div class="tp-star-box">
-            <svg class="tp-star-icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-        {% endfor %}
+    <div class="banner-overlay"></div>
 
-        <div class="tp-star-box tp-star-box-half">
-          <svg class="tp-star-icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <div class="banner-content-grid">
+      <!-- Left Section -->
+      <div class="banner-left">
+        <div class="product-badge">
+          <span class="badge-text">{{ section.settings.badge_text }}</span>
+        </div>
+        <h1 class="main-heading">
+          <span class="heading-line-1">{{ section.settings.heading_line_1 }}</span>
+          <span class="heading-line-2">{{ section.settings.heading_line_2 }}</span>
+          <span class="heading-line-3">{{ section.settings.heading_line_3 }}</span>
+        </h1>
+        <p class="product-subtitle">{{ section.settings.subtitle }}</p>
+      </div>
+
+      <!-- Right Section -->
+      <div class="banner-right">
+        {% if section.settings.right_logo %}
+          <img
+                  src="{{ section.settings.right_logo | image_url: width: 400 }}"
+                  alt="{{ section.settings.right_logo.alt | default: 'Brand Logo' }}"
+                  class="brand-logo"
+          >
+        {% endif %}
+
+        {% if section.settings.product_image %}
+          <img
+                  src="{{ section.settings.product_image | image_url: width: 600 }}"
+                  alt="{{ section.settings.product_image.alt | default: 'Product' }}"
+                  class="product-image"
+          >
+        {% endif %}
+
+        <p class="product-description">{{ section.settings.product_description }}</p>
+      </div>
+
+      <!-- Bottom Section -->
+      <div class="banner-bottom">
+        {% if section.settings.bottom_logo %}
+          <img
+                  src="{{ section.settings.bottom_logo | image_url: width: 300 }}"
+                  alt="{{ section.settings.bottom_logo.alt | default: 'Event Logo' }}"
+                  class="event-logo"
+          >
+        {% endif %}
+
+        <div class="event-info">
+          <h2 class="event-name">{{ section.settings.event_name }}</h2>
+          <p class="event-date">{{ section.settings.event_date }}</p>
         </div>
       </div>
-
-      <div class="tp-logo-wrapper">
-        <svg class="tp-logo-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        <span>Trustpilot</span>
-      </div>
     </div>
-
-    <h2 class="tp-heading">{{ section.settings.heading }}</h2>
-    <p class="tp-subheading">{{ section.settings.subheading }}</p>
 
   </div>
 </div>
 
 {% style %}
   .section-{{ section.id }} {
-  padding: 20px;
-  max-width: 1200px;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 100%;
+  }
+
+  .section-{{ section.id }} .audio-banner-container {
+  position: relative;
+  width: 100%;
+  min-height: 600px;
+  overflow: hidden;
+  background-color: #000;
+  }
+
+  .section-{{ section.id }} .banner-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  }
+
+  .section-{{ section.id }} .banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: {{ section.settings.overlay_gradient }};
+  z-index: 2;
+  }
+
+  .section-{{ section.id }} .banner-content-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 40px;
+  padding: 60px 80px;
+  max-width: 1600px;
   margin: 0 auto;
   }
 
-  .section-{{ section.id }} .tp-card {
-  /* Uses the gradient defined in settings */
-  background: {{ section.settings.background }};
-  border-radius: 30px;
-  padding: 60px 50px;
+  /* Left Section */
+  .section-{{ section.id }} .banner-left {
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
-  color: {{ section.settings.text_color }};
-  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
   }
 
-  .section-{{ section.id }} .tp-widget-row {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
-  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
-  flex-wrap: wrap;
+  .section-{{ section.id }} .product-badge {
+  display: inline-block;
+  margin-bottom: 30px;
   }
 
-  .section-{{ section.id }} .tp-score-text {
-  font-weight: 600;
+  .section-{{ section.id }} .badge-text {
+  color: {{ section.settings.accent_color }};
   font-size: 16px;
-  text-decoration: underline;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
   }
 
-  .section-{{ section.id }} .tp-stars {
+  .section-{{ section.id }} .main-heading {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 900;
+  line-height: 1.1;
+  }
+
+  .section-{{ section.id }} .heading-line-1,
+  .section-{{ section.id }} .heading-line-2,
+  .section-{{ section.id }} .heading-line-3 {
+  display: block;
+  font-size: 64px;
+  text-transform: uppercase;
+  }
+
+  .section-{{ section.id }} .heading-line-1 {
+  color: {{ section.settings.heading_color_1 }};
+  letter-spacing: 8px;
+  }
+
+  .section-{{ section.id }} .heading-line-2 {
+  color: {{ section.settings.heading_color_2 }};
+  font-style: italic;
+  }
+
+  .section-{{ section.id }} .heading-line-3 {
+  color: {{ section.settings.heading_color_3 }};
+  letter-spacing: 2px;
+  }
+
+  .section-{{ section.id }} .product-subtitle {
+  color: {{ section.settings.subtitle_color }};
+  font-size: 18px;
+  margin-top: 20px;
+  font-weight: 400;
+  }
+
+  /* Right Section */
+  .section-{{ section.id }} .banner-right {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
-  gap: 2px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: {{ section.settings.right_bg_color }};
+  padding: 40px;
+  border-radius: 8px;
   }
 
-  .section-{{ section.id }} .tp-star-box {
-  background-color: #00b67a;
-  width: 24px;
-  height: 24px;
+  .section-{{ section.id }} .brand-logo {
+  max-width: 250px;
+  height: auto;
+  margin-bottom: 30px;
+  }
+
+  .section-{{ section.id }} .product-image {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  }
+
+  .section-{{ section.id }} .product-description {
+  color: {{ section.settings.text_color }};
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  margin: 0;
+  }
+
+  /* Bottom Section */
+  .section-{{ section.id }} .banner-bottom {
+  grid-column: 1 / -1;
+  grid-row: 2;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 40px;
+  background: {{ section.settings.bottom_bg_color }};
+  padding: 50px;
+  border-radius: 8px;
   }
 
-  .section-{{ section.id }} .tp-star-box-half {
-  background: linear-gradient(90deg, #00b67a 50%, #dcdce6 50%);
+  .section-{{ section.id }} .event-logo {
+  max-width: 200px;
+  height: auto;
   }
 
-  .section-{{ section.id }} .tp-star-icon {
-  fill: white;
-  width: 14px;
-  height: 14px;
+  .section-{{ section.id }} .event-info {
+  text-align: left;
   }
 
-  .section-{{ section.id }} .tp-logo-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 14px;
-  font-weight: 500;
+  .section-{{ section.id }} .event-name {
+  color: {{ section.settings.event_text_color }};
+  font-size: 48px;
+  font-weight: 300;
+  margin: 0 0 10px 0;
+  font-style: italic;
+  letter-spacing: 3px;
   }
 
-  .section-{{ section.id }} .tp-logo-star {
-  fill: #00b67a;
-  width: 20px;
-  height: 20px;
-  }
-
-  .section-{{ section.id }} .tp-heading {
-  font-size: 42px;
-  line-height: 1.2;
-  font-weight: 800;
-  margin: 0 0 15px 0;
-  max-width: 700px;
-  color: {{ section.settings.text_color }};
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-
-  .section-{{ section.id }} .tp-subheading {
-  font-size: 18px;
+  .section-{{ section.id }} .event-date {
+  color: {{ section.settings.event_text_color }};
+  font-size: 28px;
+  font-weight: 600;
   margin: 0;
-  opacity: 0.8;
-  color: {{ section.settings.text_color }};
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+  .section-{{ section.id }} .banner-content-grid {
+  padding: 40px;
+  gap: 30px;
+  }
+
+  .section-{{ section.id }} .heading-line-1,
+  .section-{{ section.id }} .heading-line-2,
+  .section-{{ section.id }} .heading-line-3 {
+  font-size: 48px;
+  }
+
+  .section-{{ section.id }} .event-name {
+  font-size: 36px;
+  }
   }
 
   @media (max-width: 768px) {
-  .section-{{ section.id }} .tp-card {
-  padding: 40px 25px;
+  .section-{{ section.id }} .banner-content-grid {
+  grid-template-columns: 1fr;
+  padding: 30px 20px;
   }
-  .section-{{ section.id }} .tp-heading {
-  font-size: 32px;
+
+  .section-{{ section.id }} .banner-left,
+  .section-{{ section.id }} .banner-right {
+  grid-column: 1;
+  }
+
+  .section-{{ section.id }} .banner-right {
+  grid-row: 2;
+  }
+
+  .section-{{ section.id }} .banner-bottom {
+  grid-row: 3;
+  flex-direction: column;
+  padding: 30px;
+  }
+
+  .section-{{ section.id }} .heading-line-1,
+  .section-{{ section.id }} .heading-line-2,
+  .section-{{ section.id }} .heading-line-3 {
+  font-size: 36px;
+  letter-spacing: 3px;
+  }
+
+  .section-{{ section.id }} .event-name {
+  font-size: 28px;
+  }
+
+  .section-{{ section.id }} .event-date {
+  font-size: 20px;
   }
   }
 {% endstyle %}
 
 {% schema %}
 {
-  "name": "Trustpilot Banner",
+  "name": "Audio Equipment Banner",
   "settings": [
     {
       "type": "header",
-      "content": "Content"
+      "content": "Background Image"
     },
     {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Sell your device at an unbeatable price"
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Banner Background Image",
+      "info": "Recommended: 1600x800px"
     },
     {
-      "type": "textarea",
-      "id": "subheading",
-      "label": "Subheading",
-      "default": "Sell your working or damaged items in seconds!"
-    },
-    {
-      "type": "header",
-      "content": "Trustpilot Settings"
-    },
-    {
-      "type": "text",
-      "id": "review_text",
-      "label": "Review Score Text",
-      "default": "Excellent"
+      "type": "color_background",
+      "id": "overlay_gradient",
+      "label": "Overlay Gradient",
+      "default": "linear-gradient(135deg, rgba(88, 48, 160, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%)"
     },
     {
       "type": "header",
-      "content": "Colors & Style"
+      "content": "Left Section - Product Info"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "AXIENT® DIGITAL PSM"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading Line 1",
+      "default": "UTVIDBART."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading Line 2",
+      "default": "FLEKSIBELT."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "Heading Line 3",
+      "default": "USTOPPELIG."
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "PROFESSIONAL IN-EAR MONITORING SYSTEM"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Badge)",
+      "default": "#c8ff00"
+    },
+    {
+      "type": "color",
+      "id": "heading_color_1",
+      "label": "Heading Color - Line 1",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color_2",
+      "label": "Heading Color - Line 2",
+      "default": "#c8ff00"
+    },
+    {
+      "type": "color",
+      "id": "heading_color_3",
+      "label": "Heading Color - Line 3",
+      "default": "#c8ff00"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Right Section - Brand & Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_logo",
+      "label": "Brand Logo (apollo | x)"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Image"
+    },
+    {
+      "type": "text",
+      "id": "product_description",
+      "label": "Product Description",
+      "default": "Bygget for stjernene, klar for ditt studio"
+    },
+    {
+      "type": "color_background",
+      "id": "right_bg_color",
+      "label": "Right Section Background",
+      "default": "rgba(255, 255, 255, 0.95)"
     },
     {
       "type": "color",
       "id": "text_color",
       "label": "Text Color",
-      "default": "#1a1a3a"
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Section - Event Info"
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_logo",
+      "label": "Event Logo (Adamson)"
+    },
+    {
+      "type": "text",
+      "id": "event_name",
+      "label": "Event Name",
+      "default": "Fletcher Machine"
+    },
+    {
+      "type": "text",
+      "id": "event_date",
+      "label": "Event Date",
+      "default": "14. til 15. januar 2025"
     },
     {
       "type": "color_background",
-      "id": "background",
-      "label": "Background Gradient",
-      "default": "linear-gradient(120deg, #ffdac1 0%, #ffffb7 20%, #d4ffc3 40%, #b7fdfd 60%, #c7ceea 80%, #e8c7ea 100%)"
+      "id": "bottom_bg_color",
+      "label": "Bottom Section Background",
+      "default": "rgba(0, 0, 0, 0.85)"
+    },
+    {
+      "type": "color",
+      "id": "event_text_color",
+      "label": "Event Text Color",
+      "default": "#d4af37"
     }
   ],
   "presets": [
     {
-      "name": "Trustpilot Banner"
+      "name": "Audio Equipment Banner"
     }
   ]
 }
