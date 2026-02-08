@@ -4,9 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fa2f7858-b725-42fe-8aa9-43c0ea629dbc" name="Changes" comment="Eu-1">
+    <list default="true" id="fa2f7858-b725-42fe-8aa9-43c0ea629dbc" name="Changes" comment="correct section Hello baner">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/blocks/ai_gen_block_3b1eb37.liquid" beforeDir="false" afterPath="$PROJECT_DIR$/blocks/ai_gen_block_3b1eb37.liquid" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/base.css" beforeDir="false" afterPath="$PROJECT_DIR$/assets/base.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/global.js" beforeDir="false" afterPath="$PROJECT_DIR$/assets/global.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/settings_data.json" beforeDir="false" afterPath="$PROJECT_DIR$/config/settings_data.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/snippets/card-product.liquid" beforeDir="false" afterPath="$PROJECT_DIR$/snippets/card-product.liquid" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/index.json" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -15,8 +18,15 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="357" />
+    <option name="cachedIndexableFilesCount" value="358" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Liquid File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -94,7 +104,11 @@
       <workItem from="1770281253651" duration="8559000" />
       <workItem from="1770368962607" duration="757000" />
       <workItem from="1770369749201" duration="81000" />
-      <workItem from="1770369842854" duration="3265000" />
+      <workItem from="1770369842854" duration="5546000" />
+      <workItem from="1770386447498" duration="4511000" />
+      <workItem from="1770541232434" duration="931000" />
+      <workItem from="1770542185917" duration="596000" />
+      <workItem from="1770560166124" duration="7068000" />
     </task>
     <task id="LOCAL-00001" summary="Eu-1">
       <option name="closed" value="true" />
@@ -112,7 +126,15 @@
       <option name="project" value="LOCAL" />
       <updated>1770282492396</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="correct section Hello baner">
+      <option name="closed" value="true" />
+      <created>1770373182163</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1770373182163</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -120,6 +142,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Eu-1" />
-    <option name="LAST_COMMIT_MESSAGE" value="Eu-1" />
+    <MESSAGE value="correct section Hello baner" />
+    <option name="LAST_COMMIT_MESSAGE" value="correct section Hello baner" />
   </component>
 </project>

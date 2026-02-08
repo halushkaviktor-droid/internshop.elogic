@@ -1330,3 +1330,229 @@ class CartPerformance {
     );
   }
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * Quick Action Feature
+ * Handles mobile redirect and desktop animation with auto-reset
+ */
+class QuickActionHandler {
+  constructor() {
+    this.isMobile = window.innerWidth < 750;
+    this.resetTimers = new Map(); // Store timers for each button
+    this.init();
+    this.handleResize();
+  }
+
+  init() {
+    // Use event delegation for dynamic content
+    document.addEventListener('click', (e) => {
+      const button = e.target.closest('.quick-action-dots');
+      if (!button) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const productUrl = button.getAttribute('data-product-url');
+
+      if (this.isMobile) {
+        // Mobile: Direct redirect
+        if (productUrl) {
+          window.location.href = productUrl;
+        }
+      } else {
+        // Desktop: Animation with auto-reset
+        this.handleDesktopClick(button);
+      }
+    });
+  }
+
+  handleDesktopClick(button) {
+    // Find the panel in the same wrapper
+    const wrapper = button.closest('.quick-action-wrapper');
+    if (!wrapper) return;
+
+    const panel = wrapper.querySelector('.quick-action-panel');
+    if (!panel) return;
+
+    // Clear any existing timer for this button
+    if (this.resetTimers.has(button)) {
+      clearTimeout(this.resetTimers.get(button));
+    }
+
+    // Hide button permanently
+    button.classList.add('is-hidden');
+
+    // Slide in panel
+    setTimeout(() => {
+      panel.classList.add('is-active');
+    }, 100);
+
+    // Auto-reset after 5 seconds
+    const resetTimer = setTimeout(() => {
+      this.resetQuickAction(button, panel);
+      this.resetTimers.delete(button);
+    }, 5000);
+
+    this.resetTimers.set(button, resetTimer);
+  }
+
+  resetQuickAction(button, panel) {
+    // Slide out panel first
+    panel.classList.remove('is-active');
+
+    // After panel slides out, show button again
+    setTimeout(() => {
+      button.classList.remove('is-hidden');
+    }, 400); // Match the panel transition duration
+  }
+
+  handleResize() {
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        this.isMobile = window.innerWidth < 750;
+      }, 250);
+    });
+  }
+
+  // Clean up timers when needed
+  destroy() {
+    this.resetTimers.forEach(timer => clearTimeout(timer));
+    this.resetTimers.clear();
+  }
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    new QuickActionHandler();
+  });
+} else {
+  new QuickActionHandler();
+}
+
+// Re-initialize for Shopify section updates
+document.addEventListener('shopify:section:load', () => {
+  new QuickActionHandler();
+});
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+class ProductCardSwatches {
+  constructor() {
+    this.init();
+  }
+
+  init() {
+    // Use event delegation for better performance
+    document.addEventListener('click', (e) => {
+      const swatchButton = e.target.closest('.card-swatch');
+      if (!swatchButton) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      this.handleSwatchClick(swatchButton);
+    });
+  }
+
+  handleSwatchClick(swatchButton) {
+    const swatchContainer = swatchButton.closest('.card-swatches');
+    const productCard = swatchButton.closest('.card-wrapper') ||
+        swatchButton.closest('.card') ||
+        swatchButton.closest('[class*="product-card"]') ||
+        swatchButton.closest('.grid__item');
+
+    if (!productCard) {
+      console.warn('Product card not found');
+      return;
+    }
+
+    // Get variant data
+    const variantImage = swatchButton.dataset.variantImage;
+    const variantId = swatchButton.dataset.variantId;
+
+    if (!variantImage) {
+      console.warn('No variant image found');
+      return;
+    }
+
+    // Find the main product image - try multiple selectors for Dawn compatibility
+    const productImage = productCard.querySelector('.card__media img') ||
+        productCard.querySelector('.media img') ||
+        productCard.querySelector('.card__inner img') ||
+        productCard.querySelector('img[loading="lazy"]');
+
+    if (productImage) {
+      // Store original image if not already stored
+      if (!productImage.dataset.originalSrc) {
+        productImage.dataset.originalSrc = productImage.src;
+        productImage.dataset.originalSrcset = productImage.srcset || '';
+      }
+
+      // Update image with smooth transition
+      productImage.style.transition = 'opacity 0.2s ease';
+      productImage.style.opacity = '0.4';
+
+      // Use setTimeout to ensure transition is visible
+      setTimeout(() => {
+        // Update src
+        productImage.src = variantImage;
+
+        // Update srcset for responsive images
+        if (productImage.hasAttribute('srcset')) {
+          productImage.srcset = this.generateSrcset(variantImage);
+        }
+
+        // Update sizes attribute if it exists
+        if (!productImage.hasAttribute('sizes')) {
+          productImage.sizes = '(min-width: 1200px) 267px, (min-width: 990px) 247px, (min-width: 750px) 345px, calc(100vw - 30px)';
+        }
+
+        // Update alt text with color name
+        const colorName = swatchButton.dataset.color;
+        if (colorName) {
+          const baseAlt = productImage.alt.split(' - ')[0];
+          productImage.alt = `${baseAlt} - ${colorName}`;
+        }
+
+        // Restore opacity
+        productImage.style.opacity = '1';
+      }, 200);
+    } else {
+      console.warn('Product image not found in card');
+    }
+
+    // Update active state
+    if (swatchContainer) {
+      const allSwatches = swatchContainer.querySelectorAll('.card-swatch');
+      allSwatches.forEach(swatch => swatch.classList.remove('active'));
+      swatchButton.classList.add('active');
+    }
+
+    // Update product link to include variant parameter
+    const productLink = productCard.querySelector('a[href*="/products/"]');
+    if (productLink && variantId) {
+      const url = new URL(productLink.href, window.location.origin);
+      url.searchParams.set('variant', variantId);
+      productLink.href = url.toString();
+    }
+  }
+
+  generateSrcset(baseUrl) {
+    // Generate srcset for responsive images (Dawn compatible)
+    const widths = [165, 360, 533, 720, 940, 1066];
+    return widths.map(width => {
+      const url = baseUrl.replace(/width=\d+/, `width=${width}`);
+      return `${url} ${width}w`;
+    }).join(', ');
+  }
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    new ProductCardSwatches();
+  });
+} else {
+  new ProductCardSwatches();
+}

@@ -105,6 +105,33 @@
               {%- endif -%}
             </div>
           </div>
+          {%- comment -%} Quick Action Button - Add after card__media {%- endcomment -%}
+          <div class="quick-action-wrapper">
+            <button
+                    class="quick-action-dots"
+                    data-product-url="{{ card_product.url | within: collection }}"
+                    aria-label="Quick actions for {{ card_product.title | escape }}"
+                    type="button"
+            >
+              <svg width="4" height="16" viewBox="0 0 4 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="2" cy="2" r="2" fill="currentColor"/>
+                <circle cx="2" cy="8" r="2" fill="currentColor"/>
+                <circle cx="2" cy="14" r="2" fill="currentColor"/>
+              </svg>
+            </button>
+
+            <div class="quick-action-panel">
+              <a href="{{ card_product.url | within: collection }}" class="quick-action-link">
+                <span>Shop Now</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+
+
         {%- endif -%}
         <div class="card__content">
           <div class="card__information">
@@ -548,6 +575,11 @@
             </div>
           {% endif %}
         {% endif %}
+
+        {%- if card_product.metafields.custom.new_product.value == true -%}
+          <span class="badge--new">NEW</span>
+        {%- endif -%}
+
         <div class="card__badge {{ settings.badge_position }}">
           {%- if card_product.available == false -%}
             <span
@@ -565,6 +597,62 @@
             </span>
           {%- endif -%}
         </div>
+        {%- comment -%}
+  Color Swatch Implementation
+  Add this before the closing </div> of the card-product snippet
+{%- endcomment -%}
+
+        {%- if card_product.has_only_default_variant == false -%}
+          {%- for option in card_product.options_with_values -%}
+            {%- assign option_name_downcase = option.name | downcase -%}
+            {%- if option_name_downcase == 'color' or option_name_downcase == 'colour' -%}
+              <div class="card-swatches" data-product-id="{{ card_product.id }}">
+                {%- liquid
+                  assign color_values = ''
+                  assign rendered_colors = ''
+                  assign option_index = option.position | minus: 1
+                -%}
+
+                {%- for variant in card_product.variants -%}
+                  {%- if variant.available -%}
+                    {%- assign color_name = variant.options[option_index] -%}
+                    {%- assign color_handle = color_name | handleize -%}
+
+                    {%- unless rendered_colors contains color_handle -%}
+                      {%- assign rendered_colors = rendered_colors | append: color_handle | append: ',' -%}
+
+                      {%- liquid
+                        assign swatch_image = variant.featured_image | default: variant.image | default: card_product.featured_image
+                      -%}
+
+                      <button
+                              type="button"
+                              class="card-swatch{% if forloop.first %} active{% endif %}"
+                              data-variant-id="{{ variant.id }}"
+                              data-variant-image="{{ swatch_image | image_url: width: 600 }}"
+                              data-color="{{ color_name }}"
+                              aria-label="Select {{ color_name }}"
+                              title="{{ color_name }}"
+                      >
+                <span class="card-swatch__color" style="background-color: {{ color_handle }};">
+                  {%- if swatch_image -%}
+                    <img
+                            src="{{ swatch_image | image_url: width: 50 }}"
+                            alt="{{ color_name }}"
+                            loading="lazy"
+                            width="20"
+                            height="20"
+                    >
+                  {%- endif -%}
+                </span>
+                      </button>
+                    {%- endunless -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -620,5 +708,7 @@
         </div>
       </div>
     </div>
+
+
   </div>
 {%- endif -%}
